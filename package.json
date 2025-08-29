@@ -1,16 +1,26 @@
 {
-  "name": "pause-reminder",
+  "name": "tempo",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Chrome extension that reminds users to take breaks at regular intervals",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
   },
-  "keywords": [],
+  "keywords": [
+    "chrome-extension",
+    "timer",
+    "break-reminder"
+  ],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "chrome-types": "^0.1.374"
+  "devDependencies": {
+    "@types/chrome": "^0.0.246",
+    "@types/node": "^20.5.0",
+    "typescript": "^5.2.2",
+    "vite": "^4.4.9",
+    "vite-plugin-web-extension": "^4.0.0",
+    "tailwindcss": "^3.3.3"
   }
 }

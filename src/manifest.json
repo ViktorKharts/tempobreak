@@ -1,0 +1,19 @@
+{
+  "name": "Tempo",
+  "description": "Timer-based break reminder to help you maintain healthy work habits",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "./popup/index.html",
+    "default_icon": {
+      "16": "./images/clock.png",
+      "32": "./images/clock.png",
+      "48": "./images/clock.png",
+      "128": "./images/clock.png"
+    }
+  },
+  "background": {
+    "service_worker": "./background/background.js"
+  },
+  "permissions": ["storage", "activeTab"]
+}
