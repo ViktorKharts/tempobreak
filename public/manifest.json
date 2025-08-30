@@ -1,0 +1,17 @@
+{
+  "name": "Tempobreak",
+  "description": "Timer-based break reminder to help you maintain healthy work habits",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": {
+      "16": "clock.png",
+      "32": "clock.png",
+      "48": "clock.png",
+      "128": "clock.png"
+    }
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://*/*", "https://*/*"]
+}

@@ -1,26 +1,30 @@
 {
-  "name": "tempo",
-  "version": "1.0.0",
-  "description": "Chrome extension that reminds users to take breaks at regular intervals",
+  "name": "tempobreak",
+  "private": true,
+  "version": "0.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc && vite build",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
     "preview": "vite preview"
   },
-  "keywords": [
-    "chrome-extension",
-    "timer",
-    "break-reminder"
-  ],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
   "devDependencies": {
-    "@types/chrome": "^0.0.246",
-    "@types/node": "^20.5.0",
-    "typescript": "^5.2.2",
-    "vite": "^4.4.9",
-    "vite-plugin-web-extension": "^4.0.0",
-    "tailwindcss": "^3.3.3"
+    "@eslint/js": "^9.33.0",
+    "@types/chrome": "^0.1.4",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "eslint": "^9.33.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.20",
+    "globals": "^16.3.0",
+    "typescript": "~5.8.3",
+    "typescript-eslint": "^8.39.1",
+    "vite": "^7.1.2"
   }
 }
