@@ -11,7 +11,8 @@ function App() {
       id: crypto.randomUUID(),
       isNew: true,
       timeout: 20,
-      interval: 10
+      interval: 10,
+      state: 'PENDING',
     };
 
     setCountList(prev => [...prev, newItem]);
@@ -45,6 +46,22 @@ function App() {
     return timer['interval'] = value;
   }
 
+  const playTimer = async (id: string) => {
+    const timer = countList.find(item => item.id === id) as breakTimer;
+    timer.state = 'PLAYING';
+    setCountList(prev => prev.map(item =>
+      item.id === timer.id ? { ...item, ...timer } : item
+    ));
+  }
+
+  const pauseTimer = (id: string) => {
+    const timer = countList.find(item => item.id === id) as breakTimer;
+    timer.state = 'PENDING';
+    setCountList(prev => prev.map(item =>
+      item.id === timer.id ? { ...item, ...timer } : item
+    ));
+  }
+
   return (
     <>
       <h1>Tempobreak</h1 >
@@ -65,6 +82,8 @@ function App() {
           <Timer
             key={breakTimer.id}
             breakTimer={breakTimer}
+            play={playTimer}
+            pause={pauseTimer}
             drop={removeTimer}
             update={updateTimer}
           />

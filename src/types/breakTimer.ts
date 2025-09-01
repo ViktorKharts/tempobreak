@@ -3,5 +3,8 @@ export interface breakTimer {
   isNew: boolean;
   timeout: number;
   interval: number;
+  state: timerState;
 }
+
+export type timerState = 'PENDING' | 'PLAYING' | 'COOLDOWN';
 

@@ -3,12 +3,14 @@ import type { breakTimer } from "../../types/breakTimer";
 
 interface timerProps {
   breakTimer: breakTimer,
-  drop: (id: string) => Promise<void>
+  play: (id: string) => void,
+  pause: (id: string) => void,
+  drop: (id: string) => Promise<void>,
   update: (id: string, e: ChangeEvent<HTMLInputElement>) => void
 }
 
 function Timer(props: timerProps) {
-  const { breakTimer, drop, update } = props;
+  const { breakTimer, drop, update, play, pause } = props;
 
   return (
     <>
@@ -38,7 +40,15 @@ function Timer(props: timerProps) {
           onChange={(e: ChangeEvent<HTMLInputElement>) => update(breakTimer.id, e)}
         />
 
-        <button>play</button>
+        {breakTimer.state === 'PENDING' ?
+          <button
+            onClick={() => play(breakTimer.id)}
+          >play</button> :
+
+          <button
+            onClick={() => pause(breakTimer.id)}
+          >pause</button>
+        }
 
         <button
           onClick={async () => await drop(breakTimer.id)}
