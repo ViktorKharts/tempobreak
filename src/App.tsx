@@ -1,65 +1,67 @@
-import { useState, type ChangeEvent } from 'react'
+import { type ChangeEvent } from 'react'
 import './App.css'
 import Timer from './components/timer/Timer';
-import type { breakTimer } from './types/breakTimer';
+import { useServiceWorkerTimers } from './hooks/useServiceWorkerTimers';
 
 function App() {
-  const [countList, setCountList] = useState([] as breakTimer[]);
+  const {
+    timers,
+    createTimer,
+    startTimer,
+    pauseTimer,
+    deleteTimer,
+    updateTimer
+  } = useServiceWorkerTimers();
 
-  const addTimer = () => {
-    const newItem: breakTimer = {
-      id: crypto.randomUUID(),
-      isNew: true,
-      timeout: 20,
-      interval: 10,
-      state: 'PENDING',
-    };
-
-    setCountList(prev => [...prev, newItem]);
-
-    setTimeout(() => {
-      setCountList(prev => prev.map(item =>
-        item.id === newItem.id ? { ...item, isNew: false } : item
-      ));
-    }, 10);
+  const addTimer = async () => {
+    try {
+      await createTimer({
+        timeout: 20,
+        interval: 10,
+        state: 'PENDING',
+      });
+    } catch (error) {
+      console.error('Failed to create timer:', error);
+    }
   }
 
   const removeTimer = async (id: string) => {
-    setCountList(prev => prev.map(item =>
-      item.id === id ? { ...item, isNew: true } : item
-    ));
-
-    await new Promise((res) => setTimeout(res, 300));
-
-    setCountList(prev => prev.filter(item =>
-      item.isNew !== true
-    ));
+    try {
+      // Set isNew to true for fade-out animation
+      const timer = timers.find(t => t.id === id);
+      if (timer) {
+        await deleteTimer(id);
+      }
+    } catch (error) {
+      console.error('Failed to remove timer:', error);
+    }
   }
 
-  const updateTimer = (id: string, event: ChangeEvent<HTMLInputElement>) => {
-    const name = event.target.name;
+  const handleUpdateTimer = async (id: string, event: ChangeEvent<HTMLInputElement>) => {
+    const name = event.target.name as 'timeout' | 'interval';
     const value = +event.target.value;
-    const timer = countList.find(item => item.id === id) as breakTimer;
-    if (name === 'timeout') {
-      return timer['timeout'] = value;
+
+    try {
+      await updateTimer(id, { [name]: value });
+    } catch (error) {
+      console.error('Failed to update timer:', error);
     }
-    return timer['interval'] = value;
   }
 
   const playTimer = async (id: string) => {
-    const timer = countList.find(item => item.id === id) as breakTimer;
-    timer.state = 'PLAYING';
-    setCountList(prev => prev.map(item =>
-      item.id === timer.id ? { ...item, ...timer } : item
-    ));
+    try {
+      await startTimer(id);
+    } catch (error) {
+      console.error('Failed to start timer:', error);
+    }
   }
 
-  const pauseTimer = (id: string) => {
-    const timer = countList.find(item => item.id === id) as breakTimer;
-    timer.state = 'PENDING';
-    setCountList(prev => prev.map(item =>
-      item.id === timer.id ? { ...item, ...timer } : item
-    ));
+  const handlePauseTimer = async (id: string) => {
+    try {
+      await pauseTimer(id);
+    } catch (error) {
+      console.error('Failed to pause timer:', error);
+    }
   }
 
   return (
@@ -71,21 +73,21 @@ function App() {
         <button
           className="disabled:!cursor-not-allowed disabled:!border-none"
           onClick={() => addTimer()}
-          disabled={countList.length >= 3}
+          disabled={timers.length >= 3}
         >
           + add a countdown
         </button>
       </div>
 
       <div className='flex flex-col place-content-center gap-3'>
-        {countList.map(breakTimer => (
+        {timers.map(breakTimer => (
           <Timer
             key={breakTimer.id}
             breakTimer={breakTimer}
             play={playTimer}
-            pause={pauseTimer}
+            pause={handlePauseTimer}
             drop={removeTimer}
-            update={updateTimer}
+            update={handleUpdateTimer}
           />
         ))}
       </div>
