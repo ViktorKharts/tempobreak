@@ -1,9 +1,10 @@
-import './Counter.css'
-
-function Counter() {
+function Counter({ isNew = true }: { isNew: boolean }) {
   return (
     <>
-      <div className="flex place-content-center gap-5">
+      <div className={`
+        flex place-content-center gap-5 transition-opacity duration-500 ease-in-out 
+        ${isNew ? 'opacity-0' : 'opacity-100'}
+      `}>
         <input
           className="w-12 text-center bg-white rounded-md hover:cursor-pointer focus:outline-none duration-300 transition-all ease-in-out"
           placeholder='20'
@@ -21,7 +22,9 @@ function Counter() {
         />
 
         <button>play</button>
-      </div>
+
+        <button>remove</button>
+      </div >
     </>
   )
 }

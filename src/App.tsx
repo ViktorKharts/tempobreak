@@ -2,14 +2,27 @@ import { useState } from 'react'
 import './App.css'
 import Counter from './components/counter/Counter';
 
+interface listItem {
+  id: string;
+  isNew: boolean;
+}
+
 function App() {
-  const [countList, setCountList] = useState([] as string[]);
+  const [countList, setCountList] = useState([] as listItem[]);
 
   const onClick = () => {
-    setCountList((list: string[]) => {
-      const newList = [...list, "hello"];
-      return newList;
-    });
+    const newItem = {
+      id: crypto.randomUUID(),
+      isNew: true,
+    };
+
+    setCountList(prev => [...prev, newItem]);
+
+    setTimeout(() => {
+      setCountList(prev => prev.map(item =>
+        item.id === newItem.id ? { ...item, isNew: false } : item
+      ));
+    }, 10);
   }
 
   return (
@@ -28,9 +41,12 @@ function App() {
       </div>
 
       <div className='flex flex-col place-content-center gap-3'>
-        {countList.map(() => {
-          return <Counter />
-        })}
+        {countList.map(listItem => (
+          <Counter
+            key={listItem.id}
+            isNew={listItem.isNew}
+          />
+        ))}
       </div>
     </>
   )
