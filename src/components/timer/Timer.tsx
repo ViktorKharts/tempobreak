@@ -1,12 +1,14 @@
+import type { ChangeEvent } from "react";
 import type { breakTimer } from "../../types/breakTimer";
 
 interface timerProps {
   breakTimer: breakTimer,
   drop: (id: string) => Promise<void>
+  update: (id: string, e: ChangeEvent<HTMLInputElement>) => void
 }
 
 function Timer(props: timerProps) {
-  const { breakTimer, drop } = props;
+  const { breakTimer, drop, update } = props;
 
   return (
     <>
@@ -16,20 +18,24 @@ function Timer(props: timerProps) {
       `}>
         <input
           className="w-12 text-center bg-white rounded-md hover:cursor-pointer focus:outline-none duration-300 transition-all ease-in-out"
+          name="timeout"
           placeholder='20'
           type="number"
           max={120}
           min={0}
-          value={breakTimer.timeout}
+          defaultValue={breakTimer.timeout}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => update(breakTimer.id, e)}
         />
 
         <input
           className="w-12 text-center bg-white rounded-md hover:cursor-pointer focus:outline-none duration-300 transition-all ease-in-out"
+          name="interval"
           placeholder='10'
           type="number"
           max={120}
           min={0}
-          value={breakTimer.interval}
+          defaultValue={breakTimer.interval}
+          onChange={(e: ChangeEvent<HTMLInputElement>) => update(breakTimer.id, e)}
         />
 
         <button>play</button>
