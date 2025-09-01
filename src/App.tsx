@@ -10,7 +10,7 @@ interface listItem {
 function App() {
   const [countList, setCountList] = useState([] as listItem[]);
 
-  const onClick = () => {
+  const addCounter = () => {
     const newItem = {
       id: crypto.randomUUID(),
       isNew: true,
@@ -25,6 +25,18 @@ function App() {
     }, 10);
   }
 
+  const removeCounter = async (id: string) => {
+    setCountList(prev => prev.map(item =>
+      item.id === id ? { ...item, isNew: true } : item
+    ));
+
+    await new Promise((res) => setTimeout(res, 10));
+
+    setCountList(prev => prev.filter(item =>
+      item.isNew !== true
+    ));
+  }
+
   return (
     <>
       <h1>Tempobreak</h1 >
@@ -33,7 +45,7 @@ function App() {
       <div className="p-8">
         <button
           className="disabled:!cursor-not-allowed disabled:!border-none"
-          onClick={() => onClick()}
+          onClick={() => addCounter()}
           disabled={countList.length >= 3}
         >
           + add a countdown
@@ -44,7 +56,9 @@ function App() {
         {countList.map(listItem => (
           <Counter
             key={listItem.id}
+            id={listItem.id}
             isNew={listItem.isNew}
+            drop={removeCounter}
           />
         ))}
       </div>

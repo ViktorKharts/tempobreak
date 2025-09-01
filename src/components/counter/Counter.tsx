@@ -1,4 +1,4 @@
-function Counter({ isNew = true }: { isNew: boolean }) {
+function Counter({ id = "", isNew = true, drop = async () => { } }: { id: string, isNew: boolean, drop: (id: string) => Promise<void> }) {
   return (
     <>
       <div className={`
@@ -23,7 +23,9 @@ function Counter({ isNew = true }: { isNew: boolean }) {
 
         <button>play</button>
 
-        <button>remove</button>
+        <button
+          onClick={async () => await drop(id)}
+        >remove</button>
       </div >
     </>
   )
