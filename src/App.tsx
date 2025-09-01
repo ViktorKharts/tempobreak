@@ -1,19 +1,17 @@
 import { useState } from 'react'
 import './App.css'
-import Counter from './components/counter/Counter';
-
-interface listItem {
-  id: string;
-  isNew: boolean;
-}
+import Timer from './components/timer/Timer';
+import type { breakTimer } from './types/breakTimer';
 
 function App() {
-  const [countList, setCountList] = useState([] as listItem[]);
+  const [countList, setCountList] = useState([] as breakTimer[]);
 
   const addCounter = () => {
     const newItem = {
       id: crypto.randomUUID(),
       isNew: true,
+      timeout: 20,
+      interval: 10
     };
 
     setCountList(prev => [...prev, newItem]);
@@ -30,7 +28,7 @@ function App() {
       item.id === id ? { ...item, isNew: true } : item
     ));
 
-    await new Promise((res) => setTimeout(res, 10));
+    await new Promise((res) => setTimeout(res, 300));
 
     setCountList(prev => prev.filter(item =>
       item.isNew !== true
@@ -53,11 +51,10 @@ function App() {
       </div>
 
       <div className='flex flex-col place-content-center gap-3'>
-        {countList.map(listItem => (
-          <Counter
-            key={listItem.id}
-            id={listItem.id}
-            isNew={listItem.isNew}
+        {countList.map(breakTimer => (
+          <Timer
+            key={breakTimer.id}
+            breakTimer={breakTimer}
             drop={removeCounter}
           />
         ))}
@@ -66,4 +63,5 @@ function App() {
   )
 }
 
-export default App
+export default App;
+
