@@ -1,0 +1,24 @@
+@import 'tailwindcss'; 
+
+@layer base {
+  html, body {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif
+!important;
+  }
+}
+
+@layer utilities {
+  .custom-bg {
+    background-color: var(--color-app-bg, #f0eee6);
+  }
+  .custom-text {
+    color: var(--color-app-text, #213547);
+  }
+}
+
+:root {
+  --color-app-bg: #f0eee6;
+  --color-app-text: #213547;
+  --color-button-bg: #f9f9f9;
+  --color-button-hover: #646cff;
+}

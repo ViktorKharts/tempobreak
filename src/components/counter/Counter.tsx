@@ -1,10 +1,14 @@
 import './Counter.css'
 
-function Counter({ value }: { value: string }) {
+function Counter() {
 
   return (
     <>
-      <div>{value}</div>
+      <div className="flex border border-amber-900">
+        <input className="border border-black" />
+        <input className="border border-black" />
+        <button>play</button>
+      </div>
     </>
   )
 }

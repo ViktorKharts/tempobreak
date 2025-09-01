@@ -19,12 +19,12 @@ function App() {
 
       <div className="card">
         <button onClick={() => onClick()}>
-          add a countdown
+          + add a countdown
         </button>
       </div>
 
-      {countList.map(item => {
-        return <Counter value={item} />
+      {countList.map(() => {
+        return <Counter />
       })}
     </>
   )
