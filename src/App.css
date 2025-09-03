@@ -6,3 +6,17 @@
   padding: 2rem;
   text-align: center;
 }
+
+.timer-removing {
+  animation: collapseTimer 500ms ease-out forwards;
+  opacity: 0;
+}
+
+@keyframes collapseTimer {
+  from {
+    max-height: 200px;
+  }
+  to {
+    max-height: 0;
+  }
+}

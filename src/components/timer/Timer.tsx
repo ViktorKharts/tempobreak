@@ -13,11 +13,12 @@ function Timer(props: timerProps) {
   const { breakTimer, drop, update, play, pause } = props;
 
   return (
-    <>
-      <div className={`
-        flex place-content-center gap-5 transition-opacity duration-500 ease-in-out 
-        ${breakTimer.isNew ? 'opacity-0' : 'opacity-100'}
-      `}>
+    <div className={`
+      overflow-hidden transition-all duration-500 ease-out
+      ${breakTimer.isNew ? 'opacity-0' : 'opacity-100'}
+      ${breakTimer.isRemoving ? 'timer-removing' : ''}
+    `}>
+      <div className="flex place-content-center gap-5">
         <input
           className="w-12 text-center bg-white rounded-md hover:cursor-pointer focus:outline-none duration-300 transition-all ease-in-out"
           name="timeout"
@@ -53,8 +54,8 @@ function Timer(props: timerProps) {
         <button
           onClick={async () => await drop(breakTimer.id)}
         >remove</button>
-      </div >
-    </>
+      </div>
+    </div>
   )
 }
 

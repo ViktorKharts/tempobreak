@@ -10,6 +10,7 @@ function App() {
     const newItem: breakTimer = {
       id: crypto.randomUUID(),
       isNew: true,
+      isRemoving: false,
       timeout: 20,
       interval: 10,
       state: 'PENDING',
@@ -26,13 +27,13 @@ function App() {
 
   const removeTimer = async (id: string) => {
     setCountList(prev => prev.map(item =>
-      item.id === id ? { ...item, isNew: true } : item
+      item.id === id ? { ...item, isRemoving: true } : item
     ));
 
-    await new Promise((res) => setTimeout(res, 300));
+    await new Promise((res) => setTimeout(res, 500));
 
     setCountList(prev => prev.filter(item =>
-      item.isNew !== true
+      item.isRemoving !== true
     ));
   }
 
