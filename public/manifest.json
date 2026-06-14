@@ -12,6 +12,7 @@
       "128": "clock.png"
     }
   },
+  "background": { "service_workder": "service-worker.js" },
   "permissions": ["storage", "activeTab", "scripting"],
   "host_permissions": ["http://*/*", "https://*/*"]
 }
